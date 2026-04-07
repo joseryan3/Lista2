@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+    let horario = 0;
+    let diasemana = 0;
+    let tarefas = [];
+    let segunda = [];
+    let terca = [];
+    let quarta = [];
+    let quinta = [];
+    let sexta = [];
+    function adicionarTarefa() {
+        tarefa = prompt("Digite a tarefa: ");
+        horario = prompt("Digite o horário da tarefa: ");
+        switch (diasemana) {
+            case 1:
+                segunda.push({
+                    horario: horario,
+                    tarefa: tarefa
+                })
+                break;
+            case 2:
+                terca.push({
+                    horario: horario,
+                    tarefa: tarefa
+                })
+                break;
+            case 3:
+                quarta.push({
+                    horario: horario,
+                    tarefa: tarefa
+                })
+                break;
+            case 4:
+                quinta.push({
+                    horario: horario,
+                    tarefa: tarefa
+                })
+                break;
+            case 5:
+                sexta.push({
+                    horario: horario,
+                    tarefa: tarefa
+                })
+                break;
+        }
+    }
+    function listarTarefas() {
+        switch (diasemana) {
+            case 1:
+                document.getElementById("lista").innerHTML = ""; //limpa a lista antes de exibir os itens
+                for (x = 0; x < segunda.length; x++) { //percorre a lista e exibe os itens
+                    document.getElementById("lista").innerHTML += "<p>" + segunda[x].horario + " - " + segunda[x].tarefa + "</p>"
+                }
+                break;
+            case 2:
+                document.getElementById("lista").innerHTML = "";
+                for (x = 0; x < terca.length; x++) {
+                    document.getElementById("lista").innerHTML += "<p>" + terca[x].horario + " - " + terca[x].tarefa + "</p>"
+                }
+                break;
+            case 3:
+                document.getElementById("lista").innerHTML = "";
+                for (x = 0; x < quarta.length; x++) {
+                    document.getElementById("lista").innerHTML += "<p>" + quarta[x].horario + " - " + quarta[x].tarefa + "</p>"
+                }
+                break;
+            case 4:
+                document.getElementById("lista").innerHTML = "";
+                for (x = 0; x < quinta.length; x++) {
+                    document.getElementById("lista").innerHTML += "<p>" + quinta[x].horario + " - " + quinta[x].tarefa + "</p>"
+                }
+                break;
+            case 5:
+                document.getElementById("lista").innerHTML = "";
+                for (x = 0; x < sexta.length; x++) {
+                    document.getElementById("lista").innerHTML += "<p>" + sexta[x].horario + " - " + sexta[x].tarefa + "</p>"
+                }
+                break;
+        }
+    }
+
+
+    function exibirTarefas() {
+        document.getElementById("lista").innerHTML = "listarTarefas" // exibe os itens da lista
+    }
+    function excluirtarefa() {
+        switch (diasemana) {
+            case 1:
+                let Excluir1 = prompt("digite a tarefa para exlcuir")
+                let segunda1 = segunda.indexOf(Excluir1); //exibe o indice do item da lista
+                segunda.splice(segunda1, 1); //remove um item da lista a partir do indice
+                break;
+            case 2:
+                let Excluir2 = prompt("digite a tarefa para exlcuir")
+                let terca1 = terca.indexOf(Excluir2); //exibe o indice do item da lista
+                terca.splice(terca1, 1); //remove um item da lista a partir do indice
+                break;
+            case 3:
+                let Excluir3 = prompt("digite a tarefa para exlcuir")
+                let quarta1 = quarta.indexOf(Excluir3); //exibe o indice do item da lista
+                quarta.splice(quarta1, 1); //remove um item da lista a partir do indice
+                break;
+            case 4:
+                let Excluir4 = prompt("digite a tarefa para exlcuir")
+                let quinta1 = quinta.indexOf(Excluir4); //exibe o indice do item da lista
+                quinta.splice(quinta1, 1); //remove um item da lista a partir do indice
+                break;
+            case 5:
+                let Excluir5 = prompt("digite a tarefa para exlcuir")
+                let sexta1 = sexta.indexOf(Excluir5); //exibe o indice do item da lista
+                sexta.splice(sexta1, 1); //remove um item da lista a partir do indice
+                break;
+        }
+    }
+
+    function dia(x) {
+        diasemana = x;
+        switch (diasemana) {
+            case 1:
+                nomeDiaSemana = "Segunda-feira";
+                break;
+            case 2:
+                nomeDiaSemana = "Terça-feira";
+                break;
+            case 3:
+                nomeDiaSemana = "Quarta-feira";
+                break;
+            case 4:
+                nomeDiaSemana = "Quinta-feira";
+                break;
+            case 5:
+                nomeDiaSemana = "Sexta-feira";
+                break;
+        }
+        document.getElementById("dia-semana").innerHTML = "Hoje é: " + nomeDiaSemana;
+    }
+
+
+
+
+</script>
+
+<body>
+
+    <div id="container">
+        <h1>Lista de tarefas</h1>
+        <h2 id="dia-semana"></h2>
+        <p id="listarTarefas"></p>
+        <div id="lista">
+        </div>
+        <div id="botoes">
+            <button onclick="adicionarTarefa()">Adicionar tarefa</button>
+            <button onclick=excluirtarefa()>Excluir tarefa</button>
+            <button onclick="listarTarefas()">Listar tarefa</button>
+            <button onclick=dia(1)>Segunda-feira</button>
+            <button onclick=dia(2)>Terça-feira</button>
+            <button onclick=dia(3)>Quarta-feira</button>
+            <button onclick=dia(4)>Quinta-feira</button>
+            <button onclick=dia(5)>Sexta-feira</button>
+        </div>
+    </div>
+
+</body>
+
+</html>
